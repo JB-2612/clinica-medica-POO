@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.uece.clinica.controller.BuscaController" stylesheets="@../css/tema.css" fitToWidth="true" styleClass="transparent-scroll">
+  <content><VBox spacing="18" styleClass="view-body"><children>
+    <VBox spacing="6"><children><Label text="Encontre o profissional ideal" styleClass="section-heading" />
+      <Label text="Resultados filtrados automaticamente conforme seu plano de saúde." styleClass="muted" /></children></VBox>
+    <HBox spacing="18" alignment="TOP_LEFT"><children>
+      <VBox spacing="12" styleClass="content-card" HBox.hgrow="ALWAYS" prefWidth="480"><children>
+        <Label text="PESQUISAR POR NOME OU ESPECIALIDADE" styleClass="field-label" />
+        <TextField fx:id="pesquisa" promptText="Ex.: Pediatria, Ana..." styleClass="input" />
+        <Label text="Profissionais disponíveis" styleClass="card-heading" />
+        <ListView fx:id="medicos" prefHeight="490" styleClass="clean-list" />
+      </children></VBox>
+      <VBox spacing="15" styleClass="content-card" HBox.hgrow="ALWAYS" prefWidth="390"><children>
+        <Label text="Detalhes do profissional" styleClass="card-heading" />
+        <Label fx:id="detalhes" text="Selecione um médico." wrapText="true" styleClass="body-copy" />
+        <Separator />
+        <Label text="AVALIAÇÕES MAIS RECENTES" styleClass="field-label" />
+        <Label fx:id="avaliacoesRecentes" wrapText="true" styleClass="body-copy" minHeight="120" />
+        <Separator />
+        <Label text="DATA DA CONSULTA" styleClass="field-label" />
+        <DatePicker fx:id="dataDesejada" maxWidth="Infinity" />
+        <Label text="O agendamento é por dia, sem seleção de horário. Em agendas lotadas, você entrará na fila de espera." styleClass="muted-small" wrapText="true" />
+        <Button text="Agendar consulta" styleClass="primary-button" maxWidth="Infinity" onAction="#agendar" />
+      </children></VBox>
+    </children></HBox>
+  </children></VBox></content>
+</ScrollPane>

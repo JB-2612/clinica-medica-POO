@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.uece.clinica.controller.AvaliacoesController" stylesheets="@../css/tema.css" fitToWidth="true" styleClass="transparent-scroll">
+  <content><VBox spacing="20" styleClass="view-body"><children>
+    <Label text="Feedback dos pacientes" styleClass="section-heading" />
+    <VBox spacing="8" styleClass="metric-card"><children>
+      <Label text="MINHA AVALIAÇÃO MÉDIA" styleClass="field-label" />
+      <Label fx:id="nota" text="0,0 / 5,0" styleClass="metric-number" />
+      <Label text="Atualizada automaticamente a cada nova avaliação de consulta realizada" styleClass="muted-small" />
+    </children></VBox>
+    <VBox spacing="12" styleClass="content-card"><children>
+      <Label text="Avaliações recentes" styleClass="card-heading" />
+      <ListView fx:id="avaliacoes" prefHeight="430" styleClass="clean-list" />
+    </children></VBox>
+  </children></VBox></content>
+</ScrollPane>

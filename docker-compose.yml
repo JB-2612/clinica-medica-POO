@@ -1,0 +1,24 @@
+# Sobe um MySQL 8.4 pronto para o projeto:  docker compose up -d
+# Parar:  docker compose down      Apagar também os dados:  docker compose down -v
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: clinica-medica-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      TZ: America/Fortaleza
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - clinica_dados:/var/lib/mysql
+      - ./database/criar-banco.sql:/docker-entrypoint-initdb.d/criar-banco.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  clinica_dados:

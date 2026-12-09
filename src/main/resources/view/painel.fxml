@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.uece.clinica.controller.PainelController" stylesheets="@../css/tema.css" minWidth="1000" minHeight="680">
+  <left><VBox prefWidth="250" spacing="5" styleClass="sidebar"><children>
+    <Label text="Clínica Médica" styleClass="sidebar-brand"><graphic><Region styleClass="icon,icon-brand,icon-lg"/></graphic></Label>
+    <Label text="SISTEMA CLÍNICO" styleClass="sidebar-subbrand" />
+    <Region prefHeight="35" />
+    <Label text="MENU PRINCIPAL" styleClass="sidebar-section" />
+    <Button text="Visão geral" styleClass="nav-button" maxWidth="Infinity" onAction="#inicio"><graphic><Region styleClass="icon,icon-dashboard"/></graphic></Button>
+    <Button fx:id="botaoBusca" text="Buscar médicos" styleClass="nav-button" maxWidth="Infinity" onAction="#busca"><graphic><Region styleClass="icon,icon-search"/></graphic></Button>
+    <Button fx:id="botaoConsultas" text="Minhas consultas" styleClass="nav-button" maxWidth="Infinity" onAction="#consultas"><graphic><Region styleClass="icon,icon-calendar"/></graphic></Button>
+    <Button fx:id="botaoAgenda" text="Agenda médica" styleClass="nav-button" maxWidth="Infinity" onAction="#agenda"><graphic><Region styleClass="icon,icon-agenda"/></graphic></Button>
+    <Button text="Prontuários" styleClass="nav-button" maxWidth="Infinity" onAction="#prontuarios"><graphic><Region styleClass="icon,icon-record"/></graphic></Button>
+    <Button fx:id="botaoContas" text="Minhas contas" styleClass="nav-button" maxWidth="Infinity" onAction="#contas"><graphic><StackPane alignment="TOP_RIGHT" prefWidth="22" prefHeight="22"><children>
+      <Region styleClass="icon,icon-wallet"/>
+      <Label fx:id="seloContas" text=" " styleClass="notification-badge" translateX="5" translateY="-5"/>
+    </children></StackPane></graphic></Button>
+    <Button fx:id="botaoAvaliacoes" text="Avaliações recebidas" styleClass="nav-button" maxWidth="Infinity" onAction="#avaliacoes"><graphic><Region styleClass="icon,icon-star"/></graphic></Button>
+    <Button fx:id="botaoNotificacoes" text="Notificações" styleClass="nav-button" maxWidth="Infinity" onAction="#notificacoes"><graphic><StackPane alignment="TOP_RIGHT" prefWidth="22" prefHeight="22"><children>
+      <Region styleClass="icon,icon-bell"/>
+      <Label fx:id="seloNotificacoes" text=" " styleClass="notification-badge" translateX="5" translateY="-5"/>
+    </children></StackPane></graphic></Button>
+    <Button text="Estatísticas" styleClass="nav-button" maxWidth="Infinity" onAction="#estatisticas"><graphic><Region styleClass="icon,icon-chart"/></graphic></Button>
+    <Region prefHeight="15" />
+    <Label text="MINHA CONTA" styleClass="sidebar-section" />
+    <Button text="Meu perfil" styleClass="nav-button" maxWidth="Infinity" onAction="#perfil"><graphic><Region styleClass="icon,icon-profile"/></graphic></Button>
+    <Region VBox.vgrow="ALWAYS" />
+    <VBox spacing="5" styleClass="sidebar-profile"><children>
+       <Label fx:id="nomePerfil" styleClass="sidebar-name" text="Usuário" />
+       <Label fx:id="tipoPerfil" styleClass="sidebar-subbrand" text="Perfil" />
+    </children></VBox>
+    <Button text="Encerrar sessão" maxWidth="Infinity" styleClass="logout-button" onAction="#sair"><graphic><Region styleClass="icon,icon-logout"/></graphic></Button>
+    <Label text="UECE  •  POO 2026.2" styleClass="sidebar-bottom" />
+  </children></VBox></left>
+  <center><BorderPane styleClass="main-area">
+    <top><HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12"><children>
+      <VBox spacing="3"><children>
+        <Label text="CLÍNICA MÉDICA" styleClass="eyebrow" />
+        <Label fx:id="tituloPagina" text="Visão geral" styleClass="topbar-title" />
+      </children></VBox>
+      <Region HBox.hgrow="ALWAYS" />
+      <Label text="Um cuidado de cada vez" styleClass="topbar-tagline"><graphic><Region styleClass="icon,icon-pulse,icon-sm"/></graphic></Label>
+    </children></HBox></top>
+    <center><StackPane fx:id="area" styleClass="workspace" /></center>
+  </BorderPane></center>
+</BorderPane>

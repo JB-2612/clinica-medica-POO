@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.uece.clinica.controller.PerfilController" stylesheets="@../css/tema.css" fitToWidth="true" styleClass="transparent-scroll">
+  <content><VBox spacing="18" styleClass="view-body"><children>
+    <Label text="Dados da minha conta" styleClass="section-heading" />
+    <Label text="Somente você pode alterar as informações do seu perfil." styleClass="muted" />
+    <HBox spacing="18" alignment="TOP_LEFT"><children>
+      <VBox spacing="13" styleClass="content-card" HBox.hgrow="ALWAYS" prefWidth="490"><children>
+        <Label text="INFORMAÇÕES PESSOAIS" styleClass="field-label" />
+        <HBox spacing="14" alignment="CENTER_LEFT"><children>
+          <Label fx:id="login" styleClass="chip" text="@usuario" />
+          <Label fx:id="tipo" styleClass="chip" text="PACIENTE" />
+        </children></HBox>
+        <Label text="NOME COMPLETO" styleClass="field-label" /><TextField fx:id="nome" styleClass="input" />
+        <VBox fx:id="camposPaciente" spacing="12"><children>
+          <Label text="IDADE" styleClass="field-label" /><TextField fx:id="idade" styleClass="input" />
+          <Label text="PLANO DE SAÚDE" styleClass="field-label" /><ComboBox fx:id="plano" maxWidth="Infinity" />
+        </children></VBox>
+        <VBox fx:id="camposMedico" spacing="12"><children>
+          <Label text="ESPECIALIDADE" styleClass="field-label" />
+          <ComboBox fx:id="especialidade" maxWidth="Infinity" onAction="#atualizarPlanosPermitidos" />
+          <Label text="PLANOS ATENDIDOS" styleClass="field-label" />
+          <FlowPane hgap="10" vgap="8" styleClass="plan-options">
+            <children>
+              <CheckBox fx:id="unimed" text="Unimed" styleClass="plan-check" />
+              <CheckBox fx:id="hapvida" text="Hapvida" styleClass="plan-check" />
+              <CheckBox fx:id="bradesco" text="Bradesco" styleClass="plan-check" />
+              <CheckBox fx:id="sulAmerica" text="SulAmérica" styleClass="plan-check" />
+            </children>
+          </FlowPane>
+          <Label text="VALOR BASE DA CONSULTA PARTICULAR" styleClass="field-label" />
+          <TextField fx:id="valorBase" styleClass="input" />
+        </children></VBox>
+        <Button text="Salvar alterações" styleClass="primary-button" maxWidth="Infinity" onAction="#salvar" />
+      </children></VBox>
+      <VBox spacing="13" styleClass="content-card" HBox.hgrow="ALWAYS" prefWidth="355"><children>
+        <Label text="Segurança da conta" styleClass="card-heading" />
+        <Label text="Altere sua senha utilizando a atual para confirmar sua identidade." styleClass="muted" wrapText="true" />
+        <Label text="SENHA ATUAL" styleClass="field-label" /><PasswordField fx:id="senhaAtual" promptText="Senha atual" />
+        <Label text="NOVA SENHA" styleClass="field-label" /><PasswordField fx:id="novaSenha" promptText="Mínimo de 6 caracteres" />
+        <Button text="Alterar senha" styleClass="secondary-button" maxWidth="Infinity" onAction="#alterarSenha" />
+        <Separator />
+        <Label text="Suas credenciais são armazenadas como hash com salt, nunca em texto puro." styleClass="muted-small" wrapText="true" />
+      </children></VBox>
+    </children></HBox>
+  </children></VBox></content>
+</ScrollPane>

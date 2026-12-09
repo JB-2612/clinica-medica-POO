@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.uece.clinica.controller.InicioController" stylesheets="@../css/tema.css" fitToWidth="true" styleClass="transparent-scroll">
+  <content><VBox spacing="22" styleClass="view-body"><children>
+    <VBox spacing="7"><children>
+      <Label fx:id="ola" text="Olá!" styleClass="welcome-heading" contentDisplay="RIGHT"><graphic><Region styleClass="icon,icon-wave,icon-lg"/></graphic></Label>
+      <Label fx:id="introducao" styleClass="muted" wrapText="true" />
+    </children></VBox>
+    <HBox spacing="16"><children>
+      <VBox spacing="8" styleClass="metric-card" HBox.hgrow="ALWAYS"><children>
+        <Label text="AGENDADAS" styleClass="field-label" />
+        <Label fx:id="resumoA" text="0" styleClass="metric-number" />
+        <Label text="Consultas aguardando atendimento" styleClass="muted-small" />
+      </children></VBox>
+      <VBox spacing="8" styleClass="metric-card" HBox.hgrow="ALWAYS"><children>
+        <Label text="REALIZADAS" styleClass="field-label" />
+        <Label fx:id="resumoB" text="0" styleClass="metric-number" />
+        <Label text="Atendimentos finalizados" styleClass="muted-small" />
+      </children></VBox>
+      <VBox spacing="8" styleClass="metric-card" HBox.hgrow="ALWAYS"><children>
+        <Label text="NOTIFICAÇÕES" styleClass="field-label" />
+        <Label fx:id="resumoC" text="0" styleClass="metric-number" />
+        <Label text="Avisos ainda não lidos" styleClass="muted-small" />
+      </children></VBox>
+    </children></HBox>
+    <VBox styleClass="content-card" spacing="15"><children>
+      <Label text="Próximas consultas" styleClass="section-heading" />
+      <Label text="Seus agendamentos aparecem aqui. Abra a agenda ou Minhas consultas para interagir." styleClass="muted" wrapText="true" />
+      <ListView fx:id="proximas" prefHeight="320" styleClass="clean-list" />
+    </children></VBox>
+  </children></VBox></content>
+</ScrollPane>

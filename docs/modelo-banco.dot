@@ -1,0 +1,105 @@
+digraph ModeloBanco {
+  graph [
+    rankdir=LR,
+    splines=polyline,
+    nodesep=0.55,
+    ranksep=0.85,
+    pad=0.25,
+    bgcolor="white",
+    fontname="Arial",
+    fontsize=18,
+    label="Clínica Médica — modelo relacional (MySQL)",
+    labelloc=t
+  ];
+  node [shape=plain, fontname="Arial", fontsize=10];
+  edge [dir=none, color="#607789", fontname="Arial", fontsize=9, penwidth=1.2];
+
+  planos [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6B8294">
+      <TR><TD BGCOLOR="#DCEAF3"><B>planos</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> nome VARCHAR(20)</TD></TR>
+    </TABLE>>];
+  usuarios [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6B8294">
+      <TR><TD BGCOLOR="#DCEAF3"><B>usuarios</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id BIGINT</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>UQ</B> login VARCHAR(32)</TD></TR>
+      <TR><TD ALIGN="LEFT">nome, senha_hash, tipo</TD></TR>
+    </TABLE>>];
+  medicos [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6B8294">
+      <TR><TD BGCOLOR="#DCEAF3"><B>medicos</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK, FK</B> id → usuarios.id</TD></TR>
+      <TR><TD ALIGN="LEFT">especialidade ENUM</TD></TR>
+      <TR><TD ALIGN="LEFT">valor_base DECIMAL(10,2)</TD></TR>
+    </TABLE>>];
+  pacientes [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6B8294">
+      <TR><TD BGCOLOR="#DCEAF3"><B>pacientes</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK, FK</B> id → usuarios.id</TD></TR>
+      <TR><TD ALIGN="LEFT">idade TINYINT</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> plano → planos.nome</TD></TR>
+    </TABLE>>];
+  medico_planos [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6B8294">
+      <TR><TD BGCOLOR="#DCEAF3"><B>medico_planos</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK, FK</B> medico_id → medicos.id</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK, FK</B> plano → planos.nome</TD></TR>
+    </TABLE>>];
+  consultas [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6B8294">
+      <TR><TD BGCOLOR="#DCEAF3"><B>consultas</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id BIGINT</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> medico_id → medicos.id</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> paciente_id → pacientes.id</TD></TR>
+      <TR><TD ALIGN="LEFT">data, estado ENUM</TD></TR>
+      <TR><TD ALIGN="LEFT">sintomas, diagnostico, tratamento</TD></TR>
+      <TR><TD ALIGN="LEFT">medicamentos, exames, observacoes</TD></TR>
+      <TR><TD ALIGN="LEFT">valor_cobrado DECIMAL(10,2)</TD></TR>
+    </TABLE>>];
+  esperas [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6B8294">
+      <TR><TD BGCOLOR="#DCEAF3"><B>esperas</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id BIGINT</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> medico_id → medicos.id</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> paciente_id → pacientes.id</TD></TR>
+      <TR><TD ALIGN="LEFT">data DATE</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>UQ</B> medico_id, paciente_id, data</TD></TR>
+    </TABLE>>];
+  avaliacoes [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6B8294">
+      <TR><TD BGCOLOR="#DCEAF3"><B>avaliacoes</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id BIGINT</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>UQ, FK</B> consulta_id → consultas.id</TD></TR>
+      <TR><TD ALIGN="LEFT">estrelas, texto, criada_em</TD></TR>
+    </TABLE>>];
+  contas [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6B8294">
+      <TR><TD BGCOLOR="#DCEAF3"><B>contas</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id BIGINT</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> paciente_id → pacientes.id</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>UQ, FK</B> consulta_id → consultas.id</TD></TR>
+      <TR><TD ALIGN="LEFT">valor DECIMAL(10,2), paga BOOLEAN</TD></TR>
+    </TABLE>>];
+  notificacoes [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6B8294">
+      <TR><TD BGCOLOR="#DCEAF3"><B>notificacoes</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id BIGINT</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> usuario_id → usuarios.id</TD></TR>
+      <TR><TD ALIGN="LEFT">mensagem, criada_em, lida</TD></TR>
+    </TABLE>>];
+
+  usuarios -> medicos [taillabel="1", headlabel="0..1", label="  especialização"];
+  usuarios -> pacientes [taillabel="1", headlabel="0..1", label="  especialização"];
+  planos -> pacientes [taillabel="1", headlabel="0..*", label="  plano atual"];
+  medicos -> medico_planos [taillabel="1", headlabel="0..*", label="  atende"];
+  planos -> medico_planos [taillabel="1", headlabel="0..*", label="  aceito"];
+  medicos -> consultas [taillabel="1", headlabel="0..*", label="  agenda"];
+  pacientes -> consultas [taillabel="1", headlabel="0..*", label="  histórico"];
+  medicos -> esperas [taillabel="1", headlabel="0..*", label="  fila"];
+  pacientes -> esperas [taillabel="1", headlabel="0..*", label="  inscrição"];
+  consultas -> avaliacoes [taillabel="1", headlabel="0..1", label="  avaliação"];
+  consultas -> contas [taillabel="1", headlabel="0..1", label="  cobrança"];
+  pacientes -> contas [taillabel="1", headlabel="0..*", label="  titular"];
+  usuarios -> notificacoes [taillabel="1", headlabel="0..*", label="  recebe"];
+}

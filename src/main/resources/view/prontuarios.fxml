@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.uece.clinica.controller.ProntuariosController" stylesheets="@../css/tema.css" fitToWidth="true" styleClass="transparent-scroll">
+  <content><VBox spacing="18" styleClass="view-body"><children>
+    <VBox spacing="6"><children><Label text="Prontuário médico" styleClass="section-heading" />
+      <Label text="Histórico confidencial de consultas concluídas, com diagnósticos e condutas clínicas." styleClass="muted" wrapText="true" /></children></VBox>
+    <HBox fx:id="painelPaciente" spacing="12" alignment="CENTER_LEFT" styleClass="filter-panel"><children>
+      <Label text="PACIENTE AUTORIZADO" styleClass="field-label" />
+      <ComboBox fx:id="pacientes" prefWidth="300" onAction="#carregar" />
+    </children></HBox>
+    <HBox spacing="18" alignment="TOP_LEFT"><children>
+      <VBox styleClass="content-card" spacing="12" prefWidth="345" HBox.hgrow="ALWAYS"><children>
+        <Label text="CONSULTAS REALIZADAS" styleClass="field-label" />
+        <ListView fx:id="registros" prefHeight="510" styleClass="clean-list" />
+      </children></VBox>
+      <VBox styleClass="content-card" spacing="12" prefWidth="515" HBox.hgrow="ALWAYS"><children>
+        <Label text="Detalhes clínicos" styleClass="card-heading" />
+        <TextArea fx:id="detalhes" promptText="Selecione uma consulta do histórico." editable="false" wrapText="true" prefRowCount="23" styleClass="record-text" />
+      </children></VBox>
+    </children></HBox>
+  </children></VBox></content>
+</ScrollPane>

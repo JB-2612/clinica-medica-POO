@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.uece.clinica.controller.CadastroController" stylesheets="@../css/tema.css" styleClass="page-background">
+  <top><HBox styleClass="register-header" alignment="CENTER_LEFT" spacing="18">
+    <children><Label text="CLÍNICA MÉDICA" styleClass="header-logo"><graphic><Region styleClass="icon,icon-brand,icon-lg"/></graphic></Label><Region HBox.hgrow="ALWAYS"/>
+    <Button text="Voltar para login" styleClass="secondary-button" onAction="#voltar"><graphic><Region styleClass="icon,icon-back,icon-sm"/></graphic></Button></children>
+  </HBox></top>
+  <center><ScrollPane fitToWidth="true" styleClass="transparent-scroll">
+    <content><VBox alignment="TOP_CENTER" styleClass="register-outer">
+      <children><VBox maxWidth="680" spacing="15" styleClass="content-card">
+        <children>
+          <Label text="Crie sua conta" styleClass="section-heading" />
+          <Label text="Cadastro de pacientes e profissionais para a demonstração do sistema." wrapText="true" styleClass="muted" />
+          <Label text="TIPO DE PERFIL" styleClass="field-label"/><ComboBox fx:id="perfil" maxWidth="Infinity" onAction="#alternarCampos" />
+          <Label text="NOME COMPLETO" styleClass="field-label"/><TextField fx:id="nome" promptText="Nome e sobrenome" styleClass="input" />
+          <Label text="LOGIN" styleClass="field-label"/><TextField fx:id="login" promptText="Ex.: meu.usuario" styleClass="input" />
+          <Label text="SENHA (MÍNIMO 6 CARACTERES)" styleClass="field-label"/><PasswordField fx:id="senha" promptText="Defina sua senha" styleClass="input" />
+          <VBox fx:id="camposPaciente" spacing="12"><children>
+            <Label text="IDADE" styleClass="field-label"/><TextField fx:id="idade" promptText="Ex.: 28" styleClass="input" />
+            <Label text="PLANO DE SAÚDE" styleClass="field-label"/><ComboBox fx:id="plano" maxWidth="Infinity" />
+          </children></VBox>
+          <VBox fx:id="camposMedico" spacing="12"><children>
+            <Label text="ESPECIALIDADE" styleClass="field-label"/><ComboBox fx:id="especialidade" maxWidth="Infinity" onAction="#atualizarPlanosPermitidos" />
+            <Label text="PLANOS ATENDIDOS" styleClass="field-label"/>
+            <FlowPane hgap="10" vgap="8" styleClass="plan-options">
+              <children>
+                <CheckBox fx:id="unimed" text="Unimed" styleClass="plan-check" />
+                <CheckBox fx:id="hapvida" text="Hapvida" styleClass="plan-check" />
+                <CheckBox fx:id="bradesco" text="Bradesco" styleClass="plan-check" />
+                <CheckBox fx:id="sulAmerica" text="SulAmérica" styleClass="plan-check" />
+              </children>
+            </FlowPane>
+            <Label text="VALOR BASE PARTICULAR (R$)" styleClass="field-label"/>
+            <TextField fx:id="valorBase" promptText="200.00" styleClass="input" />
+          </children></VBox>
+          <Region prefHeight="10" />
+          <Button text="Criar cadastro" styleClass="primary-button" maxWidth="Infinity" onAction="#criar"/>
+        </children>
+      </VBox></children>
+    </VBox></content>
+  </ScrollPane></center>
+</BorderPane>

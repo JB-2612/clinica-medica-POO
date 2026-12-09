@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.uece.clinica.controller.LoginController" stylesheets="@../css/tema.css" styleClass="auth-root" alignment="CENTER">
+  <children>
+    <VBox prefWidth="460" spacing="25" styleClass="auth-hero" alignment="CENTER_LEFT">
+      <children>
+        <Label text="CLÍNICA MÉDICA" styleClass="auth-logo"><graphic><Region styleClass="icon,icon-brand,icon-lg"/></graphic></Label>
+        <Region prefHeight="60" />
+        <Label text="Mais cuidado.&#10;Menos complicação." wrapText="true" styleClass="auth-big" />
+        <Label text="Sua clínica em um único lugar: agendamentos, prontuários, avaliações e muito mais." wrapText="true" styleClass="auth-support" />
+        <Region prefHeight="110" />
+      </children>
+    </VBox>
+    <VBox prefWidth="480" maxWidth="480" spacing="17" styleClass="auth-form" alignment="CENTER_LEFT">
+      <children>
+        <Label text="Bem-vindo(a) de volta" styleClass="auth-heading" />
+        <Label text="Entre para acessar seu painel." styleClass="muted" />
+        <Region prefHeight="18" />
+        <Label text="USUÁRIO" styleClass="field-label" />
+        <TextField fx:id="usuario" promptText="Seu usuário" onAction="#entrar" styleClass="input" />
+        <Label text="SENHA" styleClass="field-label" />
+        <PasswordField fx:id="senha" promptText="Sua senha" onAction="#entrar" styleClass="input" />
+        <Button text="Entrar na minha conta" onAction="#entrar" styleClass="primary-button" maxWidth="Infinity" />
+        <Button text="Não tenho conta • Criar cadastro" onAction="#cadastrar" styleClass="link-button" maxWidth="Infinity" />
+        <Region prefHeight="5" />
+        <VBox spacing="6" styleClass="demo-box">
+          <children>
+            <Label text="ACESSO DE DEMONSTRAÇÃO" styleClass="field-label" />
+            <Label text="Pacientes: maria, joao, lara / senha: 123456" styleClass="muted" />
+            <Label text="Médicos: ana, bruno, carla, diego / senha: 123456" styleClass="muted" />
+          </children>
+        </VBox>
+      </children>
+    </VBox>
+  </children>
+</HBox>

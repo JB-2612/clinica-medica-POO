@@ -1,0 +1,179 @@
+digraph ClinicaMedica {
+  graph [
+    rankdir=LR,
+    compound=true,
+    splines=polyline,
+    nodesep=0.38,
+    ranksep=0.8,
+    pad=0.25,
+    bgcolor="white",
+    fontname="Arial",
+    fontsize=18,
+    label="Clínica Médica — diagrama de classes (código de produção)",
+    labelloc=t
+  ];
+  node [shape=record, style="filled", fillcolor="#F7FAFC", color="#6B8294",
+        fontname="Arial", fontsize=9, margin="0.08,0.05"];
+  edge [color="#607789", fontname="Arial", fontsize=8, arrowsize=0.7];
+
+  subgraph cluster_app {
+    label="br.uece.clinica";
+    color="#B5C9D8"; style="rounded";
+    Main [label="{Main|+ start(Stage)\l+ abrirLogin()\l+ abrirPainel()\l}"];
+    Senhas [label="{Senhas|+ criarHash(String)\l+ conferir(String, String)\l}"];
+  }
+
+  subgraph cluster_model {
+    label="model — domínio";
+    color="#9BC8C3"; style="rounded";
+    Usuario [label="{abstract Usuario|- id: long\l- login: String\l- nome: String\l- senhaHash: String\l|+ getTipo(): String\l}"];
+    Medico [label="{Medico|- especialidade: Especialidade\l- planos: Set<String>\l- valorBase: BigDecimal\l}"];
+    Paciente [label="{Paciente|- idade: int\l- plano: String\l+ temPlano(): boolean\l}"];
+    Consulta [label="{Consulta|- medicoId: long\l- pacienteId: long\l- data: LocalDate\l- estado: EstadoConsulta\l- detalhes: DetalhesClinicos\l- valorCobrado: BigDecimal\l|+ cancelar()\l+ realizar(DetalhesClinicos, BigDecimal)\l}"];
+    DetalhesClinicos [label="{DetalhesClinicos| sintomas, diagnóstico\l tratamento, medicamentos\l exames, observações\l}"];
+    Avaliacao [label="{Avaliacao|- consultaId: long\l- estrelas: int\l- texto: String\l- criadaEm: LocalDateTime\l}"];
+    Conta [label="{Conta|- pacienteId: long\l- consultaId: long\l- valor: BigDecimal\l- paga: boolean\l|+ pagar()\l}"];
+    Espera [label="{Espera|- medicoId: long\l- pacienteId: long\l- data: LocalDate\l}"];
+    Notificacao [label="{Notificacao|- usuarioId: long\l- mensagem: String\l- criadaEm: LocalDateTime\l- lida: boolean\l|+ marcarComoLida()\l}"];
+    Especialidade [label="{enum Especialidade|CLINICA_GERAL\lPEDIATRIA\lCARDIOLOGIA\lDERMATOLOGIA\l}"];
+    EstadoConsulta [label="{enum EstadoConsulta|AGENDADA\lCANCELADA\lREALIZADA\l}"];
+  }
+
+  subgraph cluster_service {
+    label="service — regras de negócio e resultados";
+    color="#E5C889"; style="rounded";
+    ClinicaService [label="{ClinicaService|+ entrar(), sair()\l+ buscarMedicos(), agendar()\l+ cancelarConsulta(), realizarConsulta()\l+ prontuario(), avaliarConsulta()\l+ pagarConta(), estatisticas()\l}"];
+    ErroClinica [label="{ErroClinica|exceção de domínio\l}"];
+    AgendamentoResult [label="{AgendamentoResult|- agendada: boolean\l- mensagem: String\l}"];
+    Estatisticas [label="{Estatisticas|médico melhor avaliado\lespecialidade mais procurada\lconsultas, média, por médico\l}"];
+    ContagemMedico [label="{ContagemMedico|- nome: String\l- quantidade: long\l}"];
+  }
+
+  subgraph cluster_policy {
+    label="policy — regras variáveis por especialidade";
+    color="#D8B4D8"; style="rounded";
+    EspecialidadePolicy [label="{interface EspecialidadePolicy|limiteDiario()\lprecoParticular()\laceitaPlano()\l}"];
+    RegraFactory [label="{RegraFactory|+ paraEspecialidade(Especialidade)\l}"];
+    ClinicaGeralPolicy [label="{ClinicaGeralPolicy|limite: 3\l}"];
+    PediatriaPolicy [label="{PediatriaPolicy|limite: 2\l}"];
+    CardiologiaPolicy [label="{CardiologiaPolicy|preço particular: +25%\l}"];
+    DermatologiaPolicy [label="{DermatologiaPolicy|planos: Unimed, Bradesco\l}"];
+  }
+
+  subgraph cluster_repository {
+    label="repository — persistência JDBC";
+    color="#AAB9D8"; style="rounded";
+    BancoDados [label="{BancoDados|conexão JDBC\ltransações e SQL parametrizado\l}"];
+    UsuarioRepository [label="{UsuarioRepository|usuários, médicos, pacientes\lmedico_planos\l}"];
+    ConsultaRepository [label="{ConsultaRepository|consultas e prontuários\l}"];
+    EsperaRepository [label="{EsperaRepository|lista FIFO\l}"];
+    AvaliacaoRepository [label="{AvaliacaoRepository|avaliações e médias\l}"];
+    ContaRepository [label="{ContaRepository|contas e pagamentos\l}"];
+    NotificacaoRepository [label="{NotificacaoRepository|notificações\l}"];
+  }
+
+  subgraph cluster_controller {
+    label="controller — JavaFX / FXML";
+    color="#D8C1A9"; style="rounded";
+    PainelController [label="{PainelController|moldura, navegação e perfil\l}"];
+    LoginController [label="{LoginController|login e cadastro\l}"];
+    CadastroController [label="{CadastroController|cadastro de usuário\l}"];
+    InicioController [label="{InicioController|resumo e próximas consultas\l}"];
+    BuscaController [label="{BuscaController|busca de médicos\l}"];
+    AgendaController [label="{AgendaController|agenda e lista de espera\l}"];
+    ConsultasController [label="{ConsultasController|minhas consultas\l}"];
+    ProntuariosController [label="{ProntuariosController|prontuários\l}"];
+    AvaliacoesController [label="{AvaliacoesController|avaliações\l}"];
+    ContasController [label="{ContasController|contas\l}"];
+    NotificacoesController [label="{NotificacoesController|notificações\l}"];
+    EstatisticasController [label="{EstatisticasController|indicadores\l}"];
+    PerfilController [label="{PerfilController|perfil e senha\l}"];
+    CartaoCell [label="{CartaoCell|células de listas JavaFX\l}"];
+    Formatador [label="{Formatador|formatação e leitura de campos\l}"];
+    Mensagens [label="{Mensagens|alertas JavaFX\l}"];
+  }
+
+  Usuario -> Medico [arrowhead=empty, label="herança"];
+  Usuario -> Paciente [arrowhead=empty];
+  Medico -> Especialidade [arrowhead=vee, label="1"];
+  Consulta -> EstadoConsulta [arrowhead=vee];
+  Consulta -> DetalhesClinicos [dir=both, arrowtail=diamond, arrowhead=none, label="composição"];
+  Consulta -> Medico [style=dashed, arrowhead=vee, label="medicoId"];
+  Consulta -> Paciente [style=dashed, arrowhead=vee, label="pacienteId"];
+  Avaliacao -> Consulta [style=dashed, arrowhead=vee, label="consultaId"];
+  Conta -> Paciente [style=dashed, arrowhead=vee, label="pacienteId"];
+  Conta -> Consulta [style=dashed, arrowhead=vee, label="consultaId"];
+  Espera -> Medico [style=dashed, arrowhead=vee, label="medicoId"];
+  Espera -> Paciente [style=dashed, arrowhead=vee, label="pacienteId"];
+  Notificacao -> Usuario [style=dashed, arrowhead=vee, label="usuarioId"];
+
+  ClinicaGeralPolicy -> EspecialidadePolicy [arrowhead=empty];
+  PediatriaPolicy -> EspecialidadePolicy [arrowhead=empty];
+  CardiologiaPolicy -> EspecialidadePolicy [arrowhead=empty];
+  DermatologiaPolicy -> EspecialidadePolicy [arrowhead=empty];
+  RegraFactory -> Especialidade [style=dashed, arrowhead=vee];
+  RegraFactory -> EspecialidadePolicy [arrowhead=vee, label="cria"];
+  RegraFactory -> ClinicaGeralPolicy [style=dashed, arrowhead=vee];
+  RegraFactory -> PediatriaPolicy [style=dashed, arrowhead=vee];
+  RegraFactory -> CardiologiaPolicy [style=dashed, arrowhead=vee];
+  RegraFactory -> DermatologiaPolicy [style=dashed, arrowhead=vee];
+  ClinicaService -> RegraFactory [style=dashed, arrowhead=vee];
+  ClinicaService -> AgendamentoResult [style=dashed, arrowhead=vee];
+  ClinicaService -> Estatisticas [style=dashed, arrowhead=vee];
+  Estatisticas -> ContagemMedico [arrowhead=vee, label="0..*"];
+  ClinicaService -> ErroClinica [style=dashed, arrowhead=vee, label="lança"];
+
+  ClinicaService -> BancoDados [dir=both, arrowtail=diamond, arrowhead=none, label="usa"];
+  ClinicaService -> UsuarioRepository [dir=both, arrowtail=diamond, arrowhead=none];
+  ClinicaService -> ConsultaRepository [dir=both, arrowtail=diamond, arrowhead=none];
+  ClinicaService -> EsperaRepository [dir=both, arrowtail=diamond, arrowhead=none];
+  ClinicaService -> AvaliacaoRepository [dir=both, arrowtail=diamond, arrowhead=none];
+  ClinicaService -> ContaRepository [dir=both, arrowtail=diamond, arrowhead=none];
+  ClinicaService -> NotificacaoRepository [dir=both, arrowtail=diamond, arrowhead=none];
+  UsuarioRepository -> BancoDados [style=dashed, arrowhead=vee];
+  ConsultaRepository -> BancoDados [style=dashed, arrowhead=vee];
+  EsperaRepository -> BancoDados [style=dashed, arrowhead=vee];
+  AvaliacaoRepository -> BancoDados [style=dashed, arrowhead=vee];
+  ContaRepository -> BancoDados [style=dashed, arrowhead=vee];
+  NotificacaoRepository -> BancoDados [style=dashed, arrowhead=vee];
+  UsuarioRepository -> Usuario [style=dotted, arrowhead=vee];
+  ConsultaRepository -> Consulta [style=dotted, arrowhead=vee];
+  EsperaRepository -> Espera [style=dotted, arrowhead=vee];
+  AvaliacaoRepository -> Avaliacao [style=dotted, arrowhead=vee];
+  ContaRepository -> Conta [style=dotted, arrowhead=vee];
+  NotificacaoRepository -> Notificacao [style=dotted, arrowhead=vee];
+
+  Main -> BancoDados [arrowhead=vee, label="inicializa"];
+  Main -> ClinicaService [arrowhead=vee, label="mantém"];
+  Main -> PainelController [style=dashed, arrowhead=vee, label="carrega FXML"];
+  PainelController -> InicioController [style=dotted, arrowhead=vee, label="navegação FXML"];
+  PainelController -> BuscaController [style=dotted, arrowhead=vee];
+  PainelController -> AgendaController [style=dotted, arrowhead=vee];
+  PainelController -> ConsultasController [style=dotted, arrowhead=vee];
+  PainelController -> ProntuariosController [style=dotted, arrowhead=vee];
+  PainelController -> AvaliacoesController [style=dotted, arrowhead=vee];
+  PainelController -> ContasController [style=dotted, arrowhead=vee];
+  PainelController -> NotificacoesController [style=dotted, arrowhead=vee];
+  PainelController -> EstatisticasController [style=dotted, arrowhead=vee];
+  PainelController -> PerfilController [style=dotted, arrowhead=vee];
+  LoginController -> Main [style=dashed, arrowhead=vee];
+  CadastroController -> Main [style=dashed, arrowhead=vee];
+  LoginController -> ClinicaService [style=dashed, arrowhead=vee];
+  CadastroController -> ClinicaService [style=dashed, arrowhead=vee];
+  PainelController -> ClinicaService [style=dashed, arrowhead=vee];
+  InicioController -> ClinicaService [style=dashed, arrowhead=vee];
+  BuscaController -> ClinicaService [style=dashed, arrowhead=vee];
+  AgendaController -> ClinicaService [style=dashed, arrowhead=vee];
+  ConsultasController -> ClinicaService [style=dashed, arrowhead=vee];
+  ProntuariosController -> ClinicaService [style=dashed, arrowhead=vee];
+  AvaliacoesController -> ClinicaService [style=dashed, arrowhead=vee];
+  ContasController -> ClinicaService [style=dashed, arrowhead=vee];
+  NotificacoesController -> ClinicaService [style=dashed, arrowhead=vee];
+  EstatisticasController -> ClinicaService [style=dashed, arrowhead=vee];
+  PerfilController -> ClinicaService [style=dashed, arrowhead=vee];
+  InicioController -> CartaoCell [style=dotted, arrowhead=vee];
+  AgendaController -> CartaoCell [style=dotted, arrowhead=vee];
+  BuscaController -> Formatador [style=dotted, arrowhead=vee];
+  LoginController -> Mensagens [style=dotted, arrowhead=vee];
+  ClinicaService -> Senhas [style=dashed, arrowhead=vee, label="hash de senha"];
+}

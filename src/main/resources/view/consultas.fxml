@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.uece.clinica.controller.ConsultasController" stylesheets="@../css/tema.css" fitToWidth="true" styleClass="transparent-scroll">
+  <content><VBox spacing="20" styleClass="view-body"><children>
+    <VBox spacing="6"><children><Label text="Consultas e agendamentos" styleClass="section-heading" />
+      <Label text="Consulte o andamento, cancele agendamentos e avalie atendimentos concluídos." styleClass="muted" /></children></VBox>
+    <HBox spacing="18" alignment="TOP_LEFT"><children>
+      <VBox spacing="12" styleClass="content-card" HBox.hgrow="ALWAYS" prefWidth="510"><children>
+        <Label text="MINHAS CONSULTAS" styleClass="field-label" />
+        <ListView fx:id="consultas" prefHeight="450" styleClass="clean-list" />
+        <Button text="Cancelar consulta selecionada" styleClass="danger-button" onAction="#cancelar" maxWidth="Infinity" />
+      </children></VBox>
+      <VBox spacing="12" styleClass="content-card" HBox.hgrow="ALWAYS" prefWidth="365"><children>
+        <Label text="Detalhes e avaliação" styleClass="card-heading" />
+        <Label fx:id="detalhe" text="Selecione uma consulta." wrapText="true" styleClass="body-copy" />
+        <Separator />
+        <Label text="NOTA (1 A 5 ESTRELAS)" styleClass="field-label" />
+        <ComboBox fx:id="estrelas" maxWidth="Infinity" />
+        <Label text="SUA AVALIAÇÃO" styleClass="field-label" />
+        <TextArea fx:id="comentario" promptText="Conte como foi o atendimento..." wrapText="true" prefRowCount="5" />
+        <Button text="Publicar avaliação" styleClass="primary-button" maxWidth="Infinity" onAction="#enviarAvaliacao" />
+        <Label text="Somente consultas realizadas podem ser avaliadas uma única vez." styleClass="muted-small" wrapText="true" />
+      </children></VBox>
+    </children></HBox>
+    <VBox spacing="12" styleClass="content-card"><children>
+      <Label text="Minhas listas de espera" styleClass="card-heading" />
+      <Label text="As vagas são concedidas automaticamente por ordem de inscrição após cancelamentos." styleClass="muted" wrapText="true" />
+      <ListView fx:id="esperas" prefHeight="190" styleClass="clean-list" />
+      <Button text="Sair da lista selecionada" styleClass="secondary-button" onAction="#sairDaEspera" />
+    </children></VBox>
+  </children></VBox></content>
+</ScrollPane>

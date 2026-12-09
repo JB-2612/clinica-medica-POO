@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.uece.clinica.controller.ContasController" stylesheets="@../css/tema.css" fitToWidth="true" styleClass="transparent-scroll">
+  <content><VBox spacing="20" styleClass="view-body"><children>
+    <VBox spacing="6"><children><Label text="Financeiro" styleClass="section-heading" />
+      <Label text="Consultas cobertas pelo plano são gratuitas. Consultas particulares geram uma conta após o atendimento." styleClass="muted" wrapText="true" /></children></VBox>
+    <VBox spacing="8" styleClass="metric-card"><children>
+      <Label text="TOTAL EM ABERTO" styleClass="field-label" />
+      <Label fx:id="valorPendente" text="R$ 0,00" styleClass="metric-number" />
+      <Label text="Pagamentos simulados para fins acadêmicos" styleClass="muted-small" />
+    </children></VBox>
+    <VBox spacing="14" styleClass="content-card"><children>
+      <Label text="Minhas contas" styleClass="card-heading" />
+      <ListView fx:id="contas" styleClass="clean-list" prefHeight="350" />
+      <Button text="Pagar conta selecionada" styleClass="primary-button" onAction="#pagar" />
+      <Label text="Contas já pagas permanecem no histórico e não podem ser quitadas novamente." styleClass="muted-small" />
+    </children></VBox>
+  </children></VBox></content>
+</ScrollPane>

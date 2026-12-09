@@ -1,0 +1,131 @@
+
+.root { -fx-font-family: "Inter", "Segoe UI", "Noto Sans", sans-serif; -fx-font-size: 13px; -fx-text-fill: #24374A; }
+.label { -fx-text-fill: #24374A; }
+.page-background, .main-area, .workspace, .view-body, .register-outer { -fx-background-color: #F3F6FA; }
+.view-body { -fx-padding: 30 34 38 34; }
+.transparent-scroll, .transparent-scroll > .viewport { -fx-background-color: #F3F6FA; -fx-border-width: 0; }
+.transparent-scroll .corner { -fx-background-color: #F3F6FA; }
+.scroll-bar:vertical, .scroll-bar:horizontal { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #CCD6E1; -fx-background-radius: 20; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-pref-width: 9; -fx-pref-height: 9; }
+
+
+.sidebar { -fx-background-color: #0E2539; -fx-padding: 27 17 15 17; }
+.sidebar-brand { -fx-font-size: 21px; -fx-text-fill: #F4FDFF; -fx-font-weight: bold; }
+.sidebar-subbrand { -fx-font-size: 11px; -fx-text-fill: #91A7BB; -fx-font-weight: bold; }
+.sidebar-section { -fx-text-fill: #7F9AAF; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 9 12 9 12; }
+.sidebar-name { -fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold; }
+.sidebar-profile { -fx-background-color: #1A364C; -fx-background-radius: 12; -fx-padding: 16; }
+.sidebar-bottom { -fx-font-size: 10px; -fx-text-fill: #6F8A9F; -fx-padding: 10 12 0 12; }
+.nav-button, .logout-button { -fx-background-color: transparent; -fx-background-radius: 10; -fx-text-fill: #C5D5E2; -fx-alignment: CENTER_LEFT; -fx-padding: 11 13; -fx-font-size: 13px; -fx-graphic-text-gap: 14; -fx-cursor: hand; }
+.nav-button:hover { -fx-background-color: #23435A; -fx-text-fill: #FFFFFF; }
+.nav-button:focused { -fx-background-color: #1F4657; -fx-text-fill: #FFFFFF; }
+.logout-button { -fx-text-fill: #B0C5D2; }
+.logout-button:hover { -fx-background-color: #35516B; -fx-text-fill: #FFFFFF; }
+.topbar { -fx-background-color: #FFFFFF; -fx-padding: 17 31; -fx-border-color: #E4EAF0; -fx-border-width: 0 0 1 0; }
+.eyebrow { -fx-text-fill: #189A93; -fx-font-size: 10px; -fx-font-weight: bold; }
+.topbar-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1F3548; }
+.topbar-tagline { -fx-text-fill: #79909D; -fx-font-size: 12px; }
+
+
+.welcome-heading { -fx-font-size: 29px; -fx-font-weight: bold; -fx-text-fill: #18364C; }
+.section-heading { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1A3248; }
+.card-heading { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1B354A; }
+.field-label { -fx-text-fill: #577184; -fx-font-size: 10.5px; -fx-font-weight: bold; }
+.plan-options { -fx-padding: 2 0 4 0; }
+.plan-check { -fx-background-color: #F8FAFC; -fx-background-radius: 9; -fx-border-color: #D8E1E9; -fx-border-radius: 9; -fx-border-width: 1; -fx-padding: 9 12; -fx-text-fill: #3D5365; -fx-cursor: hand; }
+.plan-check:selected { -fx-background-color: #E8F7F5; -fx-border-color: #64C9BE; -fx-text-fill: #08766F; -fx-font-weight: bold; }
+.plan-check:disabled { -fx-opacity: 0.55; -fx-cursor: default; }
+.muted { -fx-text-fill: #788C9B; -fx-font-size: 13px; }
+.muted-small { -fx-text-fill: #879AA8; -fx-font-size: 11.5px; }
+.body-copy { -fx-text-fill: #3D5365; -fx-font-size: 13px; -fx-line-spacing: 3; }
+.content-card, .metric-card { -fx-background-color: #FFFFFF; -fx-background-radius: 16; -fx-padding: 23; -fx-border-color: #E7ECF2; -fx-border-width: 1; -fx-border-radius: 16; }
+.metric-card { -fx-min-height: 140; }
+.metric-number { -fx-text-fill: #159A91; -fx-font-size: 36px; -fx-font-weight: bold; }
+.filter-panel { -fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-padding: 17; }
+.chip { -fx-background-color: #E8F7F5; -fx-background-radius: 22; -fx-text-fill: #098E85; -fx-padding: 8 13; -fx-font-weight: bold; }
+.separator .line { -fx-border-color: #E6EDF3; }
+
+
+.text-field, .password-field, .text-area, .combo-box, .date-picker { -fx-font-size: 13px; -fx-background-radius: 9; -fx-border-radius: 9; -fx-border-color: #D8E1E9; -fx-background-color: #FBFCFE; -fx-padding: 7 10; -fx-pref-height: 40px; }
+.text-field:focused, .password-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused { -fx-border-color: #18A79F; -fx-background-color: #FFFFFF; }
+.text-area { -fx-pref-height: -1; -fx-padding: 0; }
+.text-area .content { -fx-background-color: #FBFCFE; -fx-background-radius: 9; }
+.text-area:focused .content { -fx-background-color: #FFFFFF; }
+.text-area .scroll-pane { -fx-background-color: transparent; }
+.text-area .scroll-pane .viewport { -fx-background-color: transparent; }
+.combo-box .list-cell { -fx-padding: 4 7; -fx-text-fill: #334A5D; }
+.date-picker > .arrow-button { -fx-background-color: #EAF4F3; -fx-background-radius: 0 9 9 0; }
+.record-text { -fx-font-family: "Segoe UI", "Noto Sans", sans-serif; }
+
+
+.button { -fx-cursor: hand; }
+.primary-button { -fx-background-color: #12A99E; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 12 21; -fx-pref-height: 44; }
+.primary-button:hover { -fx-background-color: #078D87; }
+.primary-button:pressed { -fx-background-color: #08766F; }
+.secondary-button { -fx-background-color: #E9F3F4; -fx-text-fill: #188F87; -fx-background-radius: 9; -fx-padding: 10 18; -fx-font-weight: bold; }
+.secondary-button:hover { -fx-background-color: #D5ECED; }
+.danger-button { -fx-background-color: #FFF0F1; -fx-text-fill: #C94F59; -fx-background-radius: 9; -fx-padding: 11 18; -fx-font-weight: bold; }
+.danger-button:hover { -fx-background-color: #FFDFE2; }
+.link-button { -fx-background-color: transparent; -fx-text-fill: #0D9991; -fx-padding: 10 6; -fx-font-weight: bold; }
+.link-button:hover { -fx-underline: true; }
+
+
+.clean-list { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0; }
+.clean-list .list-cell { -fx-background-color: transparent; -fx-padding: 3 2 7 2; }
+.clean-list .list-cell:empty { -fx-background-color: transparent; }
+.clean-list .list-cell:selected .list-card { -fx-background-color: #E4F7F3; -fx-border-color: #64C9BE; }
+.clean-list .list-cell:filled:hover .list-card { -fx-border-color: #9CCFCB; }
+.list-card { -fx-background-color: #F8FAFC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #E6EDF2; -fx-border-width: 1; -fx-padding: 13 15; }
+.list-title { -fx-font-weight: bold; -fx-text-fill: #244356; -fx-font-size: 13px; }
+.list-subtitle { -fx-text-fill: #718697; -fx-font-size: 11.5px; }
+
+
+.auth-root { -fx-background-color: #F5F8FB; -fx-padding: 28; }
+.auth-hero { -fx-background-color: linear-gradient(to bottom right, #0E3347, #116E72); -fx-background-radius: 20 0 0 20; -fx-padding: 48; -fx-min-height: 600; }
+.auth-logo, .header-logo { -fx-text-fill: #FFFFFF; -fx-font-size: 22px; -fx-font-weight: bold; }
+.auth-big { -fx-text-fill: #FFFFFF; -fx-font-size: 37px; -fx-font-weight: bold; }
+.auth-support { -fx-text-fill: #CFEBE9; -fx-font-size: 14px; -fx-line-spacing: 5; }
+.auth-footer { -fx-text-fill: #ABCDCD; -fx-font-size: 10px; -fx-font-weight: bold; }
+.auth-form { -fx-background-color: white; -fx-padding: 40 44; -fx-background-radius: 0 20 20 0; -fx-min-height: 600; }
+.auth-heading { -fx-font-size: 24px; -fx-text-fill: #1D3447; -fx-font-weight: bold; }
+.demo-box { -fx-background-color: #F0F7F8; -fx-padding: 13 16; -fx-background-radius: 10; }
+.register-header { -fx-background-color: #0E3347; -fx-padding: 17 34; }
+.register-outer { -fx-padding: 29 25 40 25; }
+
+
+
+
+.icon { -fx-background-color: #C5D5E2; -fx-min-width: 20; -fx-min-height: 20; -fx-pref-width: 20; -fx-pref-height: 20; -fx-max-width: 20; -fx-max-height: 20; -fx-scale-shape: true; -fx-position-shape: true; }
+.icon-sm { -fx-min-width: 16; -fx-min-height: 16; -fx-pref-width: 16; -fx-pref-height: 16; -fx-max-width: 16; -fx-max-height: 16; }
+.icon-lg { -fx-min-width: 26; -fx-min-height: 26; -fx-pref-width: 26; -fx-pref-height: 26; -fx-max-width: 26; -fx-max-height: 26; }
+
+
+.nav-button:hover .icon, .nav-button:focused .icon, .logout-button:hover .icon { -fx-background-color: #FFFFFF; }
+.notification-badge { -fx-background-color: #12A99E; -fx-text-fill: #FFFFFF; -fx-font-size: 9px; -fx-font-weight: bold; -fx-min-width: 17px; -fx-min-height: 17px; -fx-alignment: CENTER; -fx-background-radius: 20px; -fx-padding: 1 4; }
+.logout-button .icon { -fx-background-color: #B0C5D2; }
+.sidebar-brand .icon { -fx-background-color: #3CD3C6; }
+.auth-logo .icon, .header-logo .icon { -fx-background-color: #FFFFFF; }
+.topbar-tagline .icon { -fx-background-color: #79909D; }
+.secondary-button .icon { -fx-background-color: #188F87; }
+.welcome-heading .icon { -fx-background-color: #12A99E; }
+.sidebar-brand, .auth-logo, .header-logo, .topbar-tagline, .welcome-heading { -fx-graphic-text-gap: 12; }
+.topbar-tagline, .secondary-button { -fx-graphic-text-gap: 8; }
+.welcome-heading { -fx-graphic-text-gap: 14; }
+
+
+.icon-dashboard { -fx-shape: "M19,5V7H15V5H19M9,5V11H5V5H9M19,13V19H15V13H19M9,17V19H5V17H9M21,3H13V9H21V3M11,3H3V13H11V3M21,11H13V21H21V11M11,15H3V21H11V15Z"; } 
+.icon-search { -fx-shape: "M10,13C9.65,13.59 9.36,14.24 9.19,14.93C6.5,15.16 3.9,16.42 3.9,17V18.1H9.2C9.37,18.78 9.65,19.42 10,20H2V17C2,14.34 7.33,13 10,13M10,4A4,4 0 0,1 14,8C14,8.91 13.69,9.75 13.18,10.43C12.32,10.75 11.55,11.26 10.91,11.9L10,12A4,4 0 0,1 6,8A4,4 0 0,1 10,4M10,5.9A2.1,2.1 0 0,0 7.9,8A2.1,2.1 0 0,0 10,10.1A2.1,2.1 0 0,0 12.1,8A2.1,2.1 0 0,0 10,5.9M15.5,12C18,12 20,14 20,16.5C20,17.38 19.75,18.21 19.31,18.9L22.39,22L21,23.39L17.88,20.32C17.19,20.75 16.37,21 15.5,21C13,21 11,19 11,16.5C11,14 13,12 15.5,12M15.5,14A2.5,2.5 0 0,0 13,16.5A2.5,2.5 0 0,0 15.5,19A2.5,2.5 0 0,0 18,16.5A2.5,2.5 0 0,0 15.5,14Z"; } 
+.icon-calendar { -fx-shape: "M19 3H18V1H16V3H8V1H6V3H5C3.9 3 3 3.9 3 5V19C3 20.11 3.9 21 5 21H19C20.11 21 21 20.11 21 19V5C21 3.9 20.11 3 19 3M19 19H5V9H19V19M5 7V5H19V7H5M10.56 17.46L16.5 11.53L15.43 10.47L10.56 15.34L8.45 13.23L7.39 14.29L10.56 17.46Z"; } 
+.icon-agenda { -fx-shape: "M6 1V3H5C3.89 3 3 3.89 3 5V19C3 20.1 3.89 21 5 21H11.1C12.36 22.24 14.09 23 16 23C19.87 23 23 19.87 23 16C23 14.09 22.24 12.36 21 11.1V5C21 3.9 20.11 3 19 3H18V1H16V3H8V1M5 5H19V7H5M5 9H19V9.67C18.09 9.24 17.07 9 16 9C12.13 9 9 12.13 9 16C9 17.07 9.24 18.09 9.67 19H5M16 11.15C18.68 11.15 20.85 13.32 20.85 16C20.85 18.68 18.68 20.85 16 20.85C13.32 20.85 11.15 18.68 11.15 16C11.15 13.32 13.32 11.15 16 11.15M15 13V16.69L18.19 18.53L18.94 17.23L16.5 15.82V13Z"; } 
+.icon-record { -fx-shape: "M19,3H14.82C14.4,1.84 13.3,1 12,1C10.7,1 9.6,1.84 9.18,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M12,3A1,1 0 0,1 13,4A1,1 0 0,1 12,5A1,1 0 0,1 11,4A1,1 0 0,1 12,3M5,15H8.11L9.62,12.15L10.38,17.92L14.07,13.21L15.89,15H19V19H5V15M19,13.46H16.53L13.93,10.86L11.44,14.05L10.5,7.08L7.17,13.46H5V5H7V6H17V5H19V6L19,13.46Z"; } 
+.icon-wallet { -fx-shape: "M5,3C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V16.72C21.59,16.37 22,15.74 22,15V9C22,8.26 21.59,7.63 21,7.28V5A2,2 0 0,0 19,3H5M5,5H19V7H13A2,2 0 0,0 11,9V15A2,2 0 0,0 13,17H19V19H5V5M13,9H20V15H13V9M16,10.5A1.5,1.5 0 0,0 14.5,12A1.5,1.5 0 0,0 16,13.5A1.5,1.5 0 0,0 17.5,12A1.5,1.5 0 0,0 16,10.5Z"; } 
+.icon-star { -fx-shape: "M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.54,13.97L22,9.24Z"; } 
+.icon-bell { -fx-shape: "M10 21H14C14 22.1 13.1 23 12 23S10 22.1 10 21M21 19V20H3V19L5 17V11C5 7.9 7 5.2 10 4.3V4C10 2.9 10.9 2 12 2S14 2.9 14 4V4.3C17 5.2 19 7.9 19 11V17L21 19M17 11C17 8.2 14.8 6 12 6S7 8.2 7 11V18H17V11Z"; } 
+.icon-chart { -fx-shape: "M22,21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z"; } 
+.icon-profile { -fx-shape: "M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7.07,18.28C7.5,17.38 10.12,16.5 12,16.5C13.88,16.5 16.5,17.38 16.93,18.28C15.57,19.36 13.86,20 12,20C10.14,20 8.43,19.36 7.07,18.28M18.36,16.83C16.93,15.09 13.46,14.5 12,14.5C10.54,14.5 7.07,15.09 5.64,16.83C4.62,15.5 4,13.82 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,13.82 19.38,15.5 18.36,16.83M12,6C10.06,6 8.5,7.56 8.5,9.5C8.5,11.44 10.06,13 12,13C13.94,13 15.5,11.44 15.5,9.5C15.5,7.56 13.94,6 12,6M12,11A1.5,1.5 0 0,1 10.5,9.5A1.5,1.5 0 0,1 12,8A1.5,1.5 0 0,1 13.5,9.5A1.5,1.5 0 0,1 12,11Z"; } 
+.icon-logout { -fx-shape: "M17 7L15.59 8.41L18.17 11H8V13H18.17L15.59 15.58L17 17L22 12M4 5H12V3H4C2.9 3 2 3.9 2 5V19C2 20.1 2.9 21 4 21H12V19H4V5Z"; } 
+.icon-brand { -fx-shape: "M18,14H14V18H10V14H6V10H10V6H14V10H18M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3Z"; } 
+.icon-pulse { -fx-shape: "M7.5,4A5.5,5.5 0 0,0 2,9.5C2,10 2.09,10.5 2.22,11H6.3L7.57,7.63C7.87,6.83 9.05,6.75 9.43,7.63L11.5,13L12.09,11.58C12.22,11.25 12.57,11 13,11H21.78C21.91,10.5 22,10 22,9.5A5.5,5.5 0 0,0 16.5,4C14.64,4 13,4.93 12,6.34C11,4.93 9.36,4 7.5,4V4M3,12.5A1,1 0 0,0 2,13.5A1,1 0 0,0 3,14.5H5.44L11,20C12,20.9 12,20.9 13,20L18.56,14.5H21A1,1 0 0,0 22,13.5A1,1 0 0,0 21,12.5H13.4L12.47,14.8C12.07,15.81 10.92,15.67 10.55,14.83L8.5,9.5L7.54,11.83C7.39,12.21 7.05,12.5 6.6,12.5H3Z"; } 
+.icon-back { -fx-shape: "M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"; } 
+.icon-wave { -fx-shape: "M7.03 4.95L3.5 8.5C.17 11.81 .17 17.19 3.5 20.5S12.19 23.83 15.5 20.5L21.5 14.5C22.5 13.53 22.5 11.94 21.5 10.96C21.4 10.84 21.27 10.73 21.13 10.64L21.5 10.25C22.5 9.28 22.5 7.69 21.5 6.71C21.36 6.55 21.17 6.41 21 6.3C21.38 5.38 21.21 4.28 20.46 3.53C19.59 2.66 18.24 2.57 17.26 3.25C17.16 3.1 17.05 2.96 16.92 2.83C15.95 1.86 14.36 1.86 13.38 2.83L10.87 5.34C10.78 5.2 10.67 5.07 10.55 4.95C9.58 4 8 4 7.03 4.95M8.44 6.37C8.64 6.17 8.95 6.17 9.15 6.37S9.35 6.88 9.15 7.08L5.97 10.26C7.14 11.43 7.14 13.33 5.97 14.5L7.38 15.91C8.83 14.46 9.2 12.34 8.5 10.55L14.8 4.25C15 4.05 15.31 4.05 15.5 4.25S15.71 4.76 15.5 4.96L10.91 9.56L12.32 10.97L18.33 4.96C18.53 4.76 18.84 4.76 19.04 4.96C19.24 5.16 19.24 5.47 19.04 5.67L13.03 11.68L14.44 13.09L19.39 8.14C19.59 7.94 19.9 7.94 20.1 8.14C20.3 8.34 20.3 8.65 20.1 8.85L14.44 14.5L15.85 15.92L19.39 12.38C19.59 12.18 19.9 12.18 20.1 12.38C20.3 12.58 20.3 12.89 20.1 13.09L14.1 19.1C11.56 21.64 7.45 21.64 4.91 19.1S2.37 12.45 4.91 9.91L8.44 6.37M23 17C23 20.31 20.31 23 17 23V21.5C19.5 21.5 21.5 19.5 21.5 17H23M1 7C1 3.69 3.69 1 7 1V2.5C4.5 2.5 2.5 4.5 2.5 7H1Z"; } 
